@@ -14,6 +14,8 @@ ENTRY = (
 
 
 def main() -> None:
+    if not ENTRY.strip() or not 1 <= len(ENTRY) <= 160:
+        raise ValueError("ENTRY must be non-blank and 1-160 chars")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
